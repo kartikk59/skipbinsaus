@@ -1,84 +1,90 @@
-import React from 'react'
+import React from 'react';
+import { PHONE_TEL } from '../lib/site';
 
 const services = [
   {
-    title: '🏡 Residential Skip Bin Hire',
+    title: 'Residential skip bin hire',
     desc: 'Perfect for spring cleaning, moving house, or getting rid of garden waste. We deliver bins right to your driveway so you can clear out clutter with ease.',
     img: '/tanish4.jpg',
   },
   {
-    title: '👷‍♂️ Construction & Renovation Bins',
+    title: 'Construction & renovation bins',
     desc: 'Heavy-duty bins built for concrete, bricks, timber, and rubble. Keep your job site clean and safe with same-day delivery and flexible pick-up schedules.',
     img: '/tanish3.jpg',
   },
   {
-    title: '🏢 Commercial Skip Bin Hire',
+    title: 'Commercial skip bin hire',
     desc: 'From office cleanouts to ongoing waste management, we provide reliable skip bins for businesses of all sizes — no contracts, no hassle.',
     img: '/s3.jpg',
   },
   {
-    title: '🌱 Green Waste Removal',
+    title: 'Green waste removal',
     desc: 'We don’t just dump — we recycle. Our team ensures that as much of your waste as possible is diverted from landfill, keeping costs down and helping the environment.',
     img: '/s4.jpg',
   },
-]
+];
 
 function ServiceCard({ title, desc, img }) {
   return (
-    <article className="
-      group relative flex flex-col rounded-3xl border border-green-200 bg- shadow-sm overflow-hidden 
-      transform transition duration-500 hover:shadow-lg hover:scale-[1.02]
-    ">
+    <article className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-green-200 hover:shadow-xl">
       <div className="relative h-52 overflow-hidden">
-        <img 
-          src={img} 
-          alt={title} 
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" 
+        <img
+          src={img}
+          alt={title}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-green-900/30 via-green-700/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-slate-900/5 to-transparent" />
       </div>
-      <div className="p-6 flex grow flex-col">
-        <h3 className="text-xl md:text-2xl font-extrabold text-green-800">{title}</h3>
-        <p className="mt-3 text-slate-700 flex-grow">{desc}</p>
-        <div className="mt-6">
-         
-        </div>
+      <div className="flex grow flex-col p-6">
+        <h3 className="text-xl font-extrabold text-slate-900 md:text-2xl">{title}</h3>
+        <p className="mt-3 grow leading-relaxed text-slate-600">{desc}</p>
+        <a
+          href={PHONE_TEL}
+          className="mt-6 inline-flex items-center gap-2 font-bold text-green-700 transition group-hover:gap-3 hover:text-green-800"
+        >
+          Call to book this bin
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            className="h-4 w-4"
+            aria-hidden="true"
+          >
+            <path
+              fillRule="evenodd"
+              d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+              clipRule="evenodd"
+            />
+          </svg>
+        </a>
       </div>
     </article>
-  )
+  );
 }
 
 export default function Services() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-green-50 via-white to-green-100">
-      {/* animated blurred blobs */}
-      <div className="absolute -top-32 -left-32 w-[400px] h-[400px] bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
-      <div className="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-green-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
+    <section id="services" className="relative bg-slate-50 py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-5">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-green-700 ring-1 ring-green-200">
+            What we do
+          </span>
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">
+            Skip bins for every kind of job
+          </h2>
+          <p className="mt-3 text-lg text-slate-600">
+            Affordable, fast and reliable skip bin solutions for every project.
+          </p>
+        </div>
 
-      {/* subtle grid background */}
-      <div className="absolute inset-0 -z-10">
-        <svg className="w-full h-full opacity-10 text-green-200" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M40 0H0V40" fill="none" stroke="currentColor" strokeWidth="1" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
-      </div>
-
-      <div className="relative max-w-screen-xl mx-auto px-5 py-20">
-        <h2 className="text-4xl md:text-5xl font-extrabold text-black text-center">Services</h2>
-        <p className="mt-4 text-lg text-green-700 max-w-2xl text-center mx-auto">
-          Affordable, fast and reliable skip bin solutions for every project.
-        </p>
-
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((s, i) => (
-            <ServiceCard key={i} {...s} />
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
+          {services.map((s) => (
+            <ServiceCard key={s.title} {...s} />
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }
