@@ -40,13 +40,6 @@ const SIZES = [
     dims: '3.6 × 1.9 × 1.3 m',
     bestFor: 'Major renovations and commercial clean-outs.',
   },
-  {
-    size: 10,
-    name: 'Industrial',
-    bins: 41,
-    dims: '4.2 × 2.0 × 1.4 m',
-    bestFor: 'Construction sites, demolition and large clear-outs.',
-  },
 ];
 
 const WASTE = [

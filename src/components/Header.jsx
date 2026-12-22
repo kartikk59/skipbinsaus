@@ -75,7 +75,7 @@ export default function Header({ showHero = true }) {
           <p className="flex items-center gap-2 font-semibold">
             <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-green-400" />
             <span className="hidden sm:inline">Same-day skip bin hire across Melbourne</span>
-            <span className="sm:hidden">Same-day hire, Melbourne</span>
+            <span className="sm:hidden">Skip bins in Melbourne, Australia</span>
           </p>
           <a
             href={PHONE_TEL}
@@ -293,7 +293,7 @@ export default function Header({ showHero = true }) {
               </h1>
 
               <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-white/85 sm:text-lg md:mt-5">
-                Same-day delivery across Melbourne. One call books your bin, we handle
+                Same-day delivery across Melbourne. One call books your bin,   we handle
                 delivery, pick-up and eco-friendly disposal.
               </p>
 
